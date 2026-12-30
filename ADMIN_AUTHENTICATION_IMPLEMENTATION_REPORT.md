@@ -40,13 +40,15 @@ Executed:
 - The registration test covers required fields, invalid email, weak password, password mismatch, successful registration, Argon2id hash storage, blocked second registration, hidden setup link after completion, email login, dashboard access, and setup state after creating a fresh app instance.
 - Existing tests cover generic invalid login responses, lockout, logout, password changes, protected dashboard/API access, enquiry lifecycle, and security headers.
 
-Not verified against the configured live MySQL database: `manage.py migrate` failed because the configured `studio_app` account received MySQL error 1044 (access denied to `interior_studio_enquiries`). The app account template grants DML privileges and is not intended to create or alter schema. The app was not able to verify live enquiry retention or a real database restart. No credentials or password values were printed.
+The live database initially had the legacy `owners` table but no `admins` table. A MySQL administrator applied `database/migrations/003_admins_table.sql`; the legacy `owners` table was retained. The configured app account then queried the database successfully. After migration, the database reported 2 enquiries, 0 admins, and 0 legacy owners. The setup state is incomplete, as expected, so initial registration is available. The live `/register` and `/login` pages both returned HTTP 200, and the login page showed the initial setup link. No admin account was created during verification, and no credentials or password values were printed.
 
-## Remaining limitation and restart
+The 9 automated tests were rerun after the database migration and passed. Registration and login behavior is covered by the in-memory test database; a production admin account has not been created, so a successful real-account login has not been exercised.
 
-The live database connection and owner registration cannot be exercised until a MySQL administrator provisions the configured database and grants the application user its documented DML access. No code change can safely grant those database permissions from the restricted application account.
+## Current setup and restart
 
-After database access is corrected, restart the development app from the project directory with:
+The database schema is ready for first-time registration. Open `http://127.0.0.1:5001/register` and create the owner account; then sign in at `http://127.0.0.1:5001/login` with that email and password.
+
+To restart the development app from the project directory:
 
 ```bash
 PORT=5001 .venv/bin/python app.py
