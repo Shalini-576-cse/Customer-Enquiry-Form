@@ -36,17 +36,17 @@ Dashboard pages, enquiry APIs, status changes, deletions, and password changes r
 Executed:
 
 - `.venv/bin/python -m compileall -q app.py config/database.py manage.py validators.py` — passed.
-- `.venv/bin/python -m unittest discover -s tests -v` — 9 tests passed.
+- `.venv/bin/python -m unittest discover -s tests -v` — 10 tests passed.
 - The registration test covers required fields, invalid email, weak password, password mismatch, successful registration, Argon2id hash storage, blocked second registration, hidden setup link after completion, email login, dashboard access, and setup state after creating a fresh app instance.
 - Existing tests cover generic invalid login responses, lockout, logout, password changes, protected dashboard/API access, enquiry lifecycle, and security headers.
 
-The live database initially had the legacy `owners` table but no `admins` table. A MySQL administrator applied `database/migrations/003_admins_table.sql`; the legacy `owners` table was retained. The configured app account then queried the database successfully. After migration, the database reported 2 enquiries, 0 admins, and 0 legacy owners. The setup state is incomplete, as expected, so initial registration is available. The live `/register` and `/login` pages both returned HTTP 200, and the login page showed the initial setup link. No admin account was created during verification, and no credentials or password values were printed.
+The live database initially had the legacy `owners` table but no `admins` table. A MySQL administrator applied `database/migrations/003_admins_table.sql`; the legacy `owners` table was retained. The configured app account then queried the database successfully. The database contained 2 enquiries, and both remain present. During the first real registration, the admin and setup marker were committed, but the handler displayed a temporary error because the database helper returned the audit marker ID instead of the admin ID. The helper now saves and returns the admin ID immediately after the admin insert. This is covered by a regression test. The database has 1 admin and 1 setup marker; no email, name, or password values are included in this report.
 
-The 9 automated tests were rerun after the database migration and passed. Registration and login behavior is covered by the in-memory test database; a production admin account has not been created, so a successful real-account login has not been exercised.
+The 10 automated tests pass. The login page returns HTTP 200, and direct registration now redirects to login because the first registration was committed. The real login password was not available for a sign-in test; use the email and password entered during the first registration.
 
 ## Current setup and restart
 
-The database schema is ready for first-time registration. Open `http://127.0.0.1:5001/register` and create the owner account; then sign in at `http://127.0.0.1:5001/login` with that email and password.
+Initial registration is complete. Sign in at `http://127.0.0.1:5001/login` with the email and password entered during registration. Public registration is now disabled permanently.
 
 To restart the development app from the project directory:
 
@@ -54,4 +54,4 @@ To restart the development app from the project directory:
 PORT=5001 .venv/bin/python app.py
 ```
 
-Open `http://127.0.0.1:5001/register` for initial setup, then use `http://127.0.0.1:5001/login` for email sign-in.
+Use `http://127.0.0.1:5001/login` for email sign-in.

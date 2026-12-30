@@ -437,12 +437,13 @@ def create_initial_owner(full_name: str, email: str, password_hash: str) -> int:
                 VALUES (%s, %s, %s, 'owner', 'approved', %s)
             """
             cursor.execute(sql, (full_name.strip(), normalized_email, password_hash, now))
+            admin_id = int(cursor.lastrowid)
             cursor.execute(
                 "INSERT INTO auth_events (event_type, details) VALUES (%s, %s)",
                 ("initial_admin_setup_completed", "Initial admin account created"),
             )
             conn.commit()
-            return int(cursor.lastrowid)
+            return admin_id
         except MySQLError as exc:
             conn.rollback()
             if exc.errno == 1062:

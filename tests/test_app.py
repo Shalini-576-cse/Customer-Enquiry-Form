@@ -14,13 +14,13 @@ Covers:
 
 from __future__ import annotations
 
+from contextlib import nullcontext
 from datetime import datetime, timedelta, timezone
 import re
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from app import create_app
-from config import database as db
 from config import database as db
 from config.settings import ConfigurationError, build_app_config
 import security as sec
@@ -730,6 +730,30 @@ class SecurityAndAppTests(unittest.TestCase):
         self.assertIn("upgrade-insecure-requests", https_res.headers.get("Content-Security-Policy", ""))
         self.assertEqual(https_res.headers.get("X-Content-Type-Options"), "nosniff")
         self.assertEqual(https_res.headers.get("Cross-Origin-Opener-Policy"), "same-origin")
+
+
+class DatabaseRegistrationTests(unittest.TestCase):
+    def test_initial_owner_returns_admin_id_after_setup_marker_insert(self) -> None:
+        conn = Mock()
+        cursor = Mock()
+        cursor.fetchall.side_effect = [[(1,)], [], [(0,)], []]
+
+        def execute(sql: str, _params: tuple = ()) -> None:
+            if sql.lstrip().startswith("INSERT INTO admins"):
+                cursor.lastrowid = 42
+            elif sql.lstrip().startswith("INSERT INTO auth_events"):
+                cursor.lastrowid = 99
+
+        cursor.execute.side_effect = execute
+        conn.cursor.return_value = cursor
+
+        with patch.object(db, "get_connection", return_value=nullcontext(conn)):
+            admin_id = db.create_initial_owner(
+                "Registration Test", "registration-test@example.com", "$argon2id$test-hash"
+            )
+
+        self.assertEqual(admin_id, 42)
+        conn.commit.assert_called_once()
 
 
 if __name__ == "__main__":
