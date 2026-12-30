@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Delete &mdash; {{ site_title }}{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="confirm-section" aria-labelledby="confirm-heading">
+  <div class="card confirm-card">
+    <p class="eyebrow">Confirmation Required</p>
+    <h1 id="confirm-heading" class="page-title">Delete Enquiry?</h1>
+    <p class="confirm-text">
+      Are you sure you want to permanently delete the enquiry submitted by
+      <strong>{{ enquiry.name }}</strong> ({{ enquiry.service }})? This action cannot be undone.
+    </p>
+    <form
+      method="POST"
+      action="{{ url_for('form_delete_enquiry', enquiry_id=enquiry.id) }}"
+      class="confirm-actions"
+    >
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <a href="{{ url_for('dashboard') }}" class="btn btn--secondary">Cancel</a>
+      <button type="submit" class="btn btn--danger">Delete Permanently</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

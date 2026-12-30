@@ -1,0 +1,16 @@
+# Example backup scheduling configurations (NOT automatically installed).
+# Review paths and credentials before enabling in your environment.
+
+# ------------------------------------------------------------------------------
+# Linux / macOS cron (daily at 02:30 UTC, retaining 30 days)
+# Edit with: crontab -e
+# ------------------------------------------------------------------------------
+# 30 2 * * * cd "/path/to/app" && .venv/bin/python scripts/backup_db.py >> logs/backup.log 2>&1
+
+# ------------------------------------------------------------------------------
+# Off-site encrypted sync example (after local encrypted backup succeeds)
+# ------------------------------------------------------------------------------
+# Upload ONLY the *.sql.enc and *.sql.enc.sha256 files (never the encryption key).
+# Example using rclone or AWS CLI with server-side encryption & restricted IAM role:
+# aws s3 sync "$BACKUP_DIR" s3://your-private-encrypted-backup-bucket/enquiries/ --sse AES256
+# rclone sync "$BACKUP_DIR" remote-encrypted-bucket:enquiries/

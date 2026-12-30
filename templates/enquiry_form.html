@@ -1,0 +1,359 @@
+{% extends "base.html" %}
+
+{% block title %}Interior Design Enquiries &mdash; {{ site_title }}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+{% block main_class %}page-main--flush{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/form.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-media">
+    <picture>
+      <source
+        type="image/webp"
+        srcset="
+          {{ url_for('static', filename='images/hero-living-room-960.webp') }} 960w,
+          {{ url_for('static', filename='images/hero-living-room-1600.webp') }} 1344w
+        "
+        sizes="100vw"
+      >
+      <img
+        src="{{ url_for('static', filename='images/hero-living-room-1600.jpg') }}"
+        alt="Serene luxury living room with limewash ivory walls, low cream bouclé sofa, travertine coffee table, and soft morning sunlight"
+        width="1344"
+        height="756"
+        fetchpriority="high"
+        decoding="async"
+      >
+    </picture>
+    <div class="hero-overlay" aria-hidden="true"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">Architectural Interiors</p>
+    <h1 id="hero-heading" class="hero-title">Spaces shaped by light, material, and calm proportion.</h1>
+    <p class="hero-lead">
+      Timeless residential and commercial interiors tailored to how you live and work.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn--ivory" href="#enquire">Begin an Enquiry</a>
+      <a class="btn btn--ghost-ivory" href="#spaces">View Spaces</a>
+    </div>
+  </div>
+</section>
+
+<section id="spaces" class="spaces-section" aria-labelledby="spaces-heading">
+  <div class="section-shell">
+    <header class="spaces-header">
+      <p class="eyebrow">Selected Interiors</p>
+      <h2 id="spaces-heading" class="section-title">A quiet palette of natural stone, linen, and warm timber.</h2>
+    </header>
+
+    <div class="spaces-grid">
+      <figure class="space-card">
+        <div class="space-image-frame">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="
+                {{ url_for('static', filename='images/space-kitchen-640.webp') }} 640w,
+                {{ url_for('static', filename='images/space-kitchen-1000.webp') }} 1000w
+              "
+              sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            >
+            <img
+              src="{{ url_for('static', filename='images/space-kitchen-1000.jpg') }}"
+              alt="Contemporary kitchen featuring a honed cream travertine island, fluted walnut cabinetry, and brushed bronze faucet"
+              width="1000"
+              height="750"
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+        </div>
+        <figcaption class="space-caption">
+          <span class="space-label">Kitchen &amp; Joinery</span>
+          <span class="space-detail">Honed travertine island &amp; fluted walnut</span>
+        </figcaption>
+      </figure>
+
+      <figure class="space-card">
+        <div class="space-image-frame">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="
+                {{ url_for('static', filename='images/space-bedroom-640.webp') }} 640w,
+                {{ url_for('static', filename='images/space-bedroom-1000.webp') }} 1000w
+              "
+              sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            >
+            <img
+              src="{{ url_for('static', filename='images/space-bedroom-1000.jpg') }}"
+              alt="Minimal primary bedroom with layered ivory and taupe linen bedding, floating oak nightstands, and matte plaster walls"
+              width="1000"
+              height="750"
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+        </div>
+        <figcaption class="space-caption">
+          <span class="space-label">Primary Bedroom</span>
+          <span class="space-detail">Layered Belgian linen &amp; warm plaster</span>
+        </figcaption>
+      </figure>
+
+      <figure class="space-card">
+        <div class="space-image-frame">
+          <picture>
+            <source
+              type="image/webp"
+              srcset="
+                {{ url_for('static', filename='images/space-dining-640.webp') }} 640w,
+                {{ url_for('static', filename='images/space-dining-1000.webp') }} 1000w
+              "
+              sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
+            >
+            <img
+              src="{{ url_for('static', filename='images/space-dining-1000.jpg') }}"
+              alt="Refined dining room with smoked oak table, curved ivory bouclé chairs, and tall arched windows overlooking daylight"
+              width="1000"
+              height="750"
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+        </div>
+        <figcaption class="space-caption">
+          <span class="space-label">Dining &amp; Living</span>
+          <span class="space-detail">Sculptural smoked oak &amp; natural light</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="enquire" class="enquiry-band" aria-labelledby="enquiry-heading">
+  <div class="section-shell enquiry-layout">
+    <div class="enquiry-intro">
+      <p class="eyebrow">Private Consultation</p>
+      <h2 id="enquiry-heading" class="section-title">Begin a Conversation</h2>
+      <p class="enquiry-copy">
+        Share a brief overview of your space, preferred scope, and timeline. Every enquiry is reviewed personally and handled with discretion.
+      </p>
+
+      <dl class="enquiry-details">
+        <div class="detail-row">
+          <dt>Scope</dt>
+          <dd>Full-home interiors, renovations, spatial planning, lighting, and custom joinery.</dd>
+        </div>
+        <div class="detail-row">
+          <dt>Response</dt>
+          <dd>Initial consultations are scheduled following review of your project brief.</dd>
+        </div>
+        <div class="detail-row">
+          <dt>Privacy</dt>
+          <dd>Your contact details are stored securely and accessed strictly by authorised staff.</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="enquiry-form-column">
+      <div
+        id="form-success"
+        class="banner banner--success enquiry-feedback"
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+        {% if success_ref is none %}hidden{% endif %}
+      >
+        <svg class="banner-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M6.5 10.25L8.9 12.6L13.75 7.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="banner-body">
+          <p class="banner-title">Enquiry received</p>
+          <p class="banner-text" id="form-success-text">
+            Thank you for reaching out.
+            {% if success_ref %}Reference #{{ success_ref }}. {% endif %}
+            Our team will contact you shortly.
+          </p>
+        </div>
+      </div>
+
+      <div
+        id="form-error-summary"
+        class="banner banner--error enquiry-feedback"
+        role="alert"
+        aria-live="assertive"
+        tabindex="-1"
+        {% if not form_error %}hidden{% endif %}
+      >
+        <svg class="banner-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10 6.25V10.5M10 13.5H10.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="banner-body">
+          <p class="banner-title">Unable to submit enquiry</p>
+          <p class="banner-text" id="form-error-summary-text">{{ form_error or '' }}</p>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <p class="form-note">All fields marked <span class="required-mark" aria-hidden="true">*</span> are required.</p>
+
+        <form
+          id="enquiry-form"
+          method="POST"
+          action="{{ url_for('enquiry_form') }}#enquire"
+          aria-labelledby="enquiry-heading"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="form_token" id="form-token" value="{{ form_token }}">
+
+          <!-- Honeypot field for automated bot trapping; kept inaccessible to genuine visitors -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="field">
+            <label for="name">Full Name <span class="required-mark" aria-hidden="true">*</span></label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value="{{ form_data.get('name', '') }}"
+              autocomplete="name"
+              minlength="2"
+              maxlength="100"
+              enterkeyhint="next"
+              required
+              aria-invalid="{{ 'true' if errors.get('name') else 'false' }}"
+              {% if errors.get('name') %}aria-describedby="name-error" class="server-invalid"{% endif %}
+              data-error="name-error"
+            >
+            <p id="name-error" class="error-msg"{% if errors.get('name') %} data-visible="true"{% endif %}>
+              <span class="error-prefix">Error:</span>
+              <span class="error-text">{{ errors.get('name', 'Please enter your full name (2 to 100 characters).') }}</span>
+            </p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="phone">Phone <span class="required-mark" aria-hidden="true">*</span></label>
+              <span id="phone-hint" class="hint">7 to 15 digits.</span>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value="{{ form_data.get('phone', '') }}"
+                autocomplete="tel"
+                inputmode="tel"
+                maxlength="25"
+                enterkeyhint="next"
+                required
+                aria-describedby="phone-hint{% if errors.get('phone') %} phone-error{% endif %}"
+                aria-invalid="{{ 'true' if errors.get('phone') else 'false' }}"
+                {% if errors.get('phone') %}class="server-invalid"{% endif %}
+                data-error="phone-error"
+              >
+              <p id="phone-error" class="error-msg"{% if errors.get('phone') %} data-visible="true"{% endif %}>
+                <span class="error-prefix">Error:</span>
+                <span class="error-text">{{ errors.get('phone', 'Enter a valid phone number containing 7 to 15 digits.') }}</span>
+              </p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email <span class="required-mark" aria-hidden="true">*</span></label>
+              <span id="email-hint" class="hint">name@example.com</span>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ form_data.get('email', '') }}"
+                autocomplete="email"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="254"
+                enterkeyhint="next"
+                required
+                aria-describedby="email-hint{% if errors.get('email') %} email-error{% endif %}"
+                aria-invalid="{{ 'true' if errors.get('email') else 'false' }}"
+                {% if errors.get('email') %}class="server-invalid"{% endif %}
+                data-error="email-error"
+              >
+              <p id="email-error" class="error-msg"{% if errors.get('email') %} data-visible="true"{% endif %}>
+                <span class="error-prefix">Error:</span>
+                <span class="error-text">{{ errors.get('email', 'Enter an email address in the format name@example.com.') }}</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="service">Service <span class="required-mark" aria-hidden="true">*</span></label>
+            <div class="select-wrapper">
+              <select
+                id="service"
+                name="service"
+                required
+                aria-invalid="{{ 'true' if errors.get('service') else 'false' }}"
+                {% if errors.get('service') %}aria-describedby="service-error" class="server-invalid"{% endif %}
+                data-error="service-error"
+              >
+                <option value="" disabled {% if not form_data.get('service') %}selected{% endif %}>Select a service</option>
+                {% for service_option in services %}
+                  <option
+                    value="{{ service_option }}"
+                    {% if form_data.get('service') == service_option %}selected{% endif %}
+                  >{{ service_option }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <p id="service-error" class="error-msg"{% if errors.get('service') %} data-visible="true"{% endif %}>
+              <span class="error-prefix">Error:</span>
+              <span class="error-text">{{ errors.get('service', 'Please select an interior design service.') }}</span>
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="message">Message <span class="required-mark" aria-hidden="true">*</span></label>
+            <span id="message-hint" class="hint">Describe your rooms, style preferences, or timeline (10 to 2,000 characters).</span>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              minlength="10"
+              maxlength="2000"
+              required
+              aria-describedby="message-hint{% if errors.get('message') %} message-error{% endif %}"
+              aria-invalid="{{ 'true' if errors.get('message') else 'false' }}"
+              {% if errors.get('message') %}class="server-invalid"{% endif %}
+              data-error="message-error"
+            >{{ form_data.get('message', '') }}</textarea>
+            <p id="message-error" class="error-msg"{% if errors.get('message') %} data-visible="true"{% endif %}>
+              <span class="error-prefix">Error:</span>
+              <span class="error-text">{{ errors.get('message', 'Please provide at least 10 characters about your enquiry.') }}</span>
+            </p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submit-btn" class="btn btn--primary">
+              Submit Enquiry
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/enquiry-form.js') }}" defer></script>
+{% endblock %}

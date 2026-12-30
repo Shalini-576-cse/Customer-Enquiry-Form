@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Create Admin Account &mdash; {{ site_title }}{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-section" aria-labelledby="register-heading">
+  <div class="auth-shell card">
+    <div class="auth-visual" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="{{ url_for('static', filename='images/space-dining-1000.webp') }}">
+        <img src="{{ url_for('static', filename='images/space-dining-1000.jpg') }}" alt="" width="1000" height="750" decoding="async">
+      </picture>
+    </div>
+    <div class="auth-panel">
+      <p class="eyebrow">Private Access</p>
+      <h1 id="register-heading" class="auth-title">Create Admin Account</h1>
+      <p class="auth-subtitle">Set up the private owner account for this studio.</p>
+
+      {% if error %}<div class="banner banner--error auth-banner" role="alert">{{ error }}</div>{% endif %}
+
+      <form method="POST" action="{{ url_for('register') }}" class="auth-form" aria-labelledby="register-heading" data-registration-form>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div class="field">
+          <label for="full_name">Full name</label>
+          <input id="full_name" name="full_name" type="text" value="{{ values.full_name }}" autocomplete="name" maxlength="100" required>
+          {% if errors.full_name %}<small class="field-error" role="alert">{{ errors.full_name }}</small>{% endif %}
+        </div>
+        <div class="field">
+          <label for="register_email">Email address</label>
+          <input id="register_email" name="email" type="email" value="{{ values.email }}" autocomplete="email" maxlength="254" required>
+          {% if errors.email %}<small class="field-error" role="alert">{{ errors.email }}</small>{% endif %}
+        </div>
+        <div class="field">
+          <label for="register_password">Password</label>
+          <div class="password-input-wrap">
+            <input id="register_password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required aria-describedby="password-hint">
+            <button type="button" class="password-toggle" data-toggle-password="register_password" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+          <small id="password-hint" class="hint">At least 12 characters, including upper and lowercase letters, a number, and a symbol.</small>
+          {% if errors.password %}<small class="field-error" role="alert">{{ errors.password }}</small>{% endif %}
+        </div>
+        <div class="field">
+          <label for="confirm_password">Confirm password</label>
+          <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" maxlength="128" required>
+          {% if errors.confirm_password %}<small class="field-error" role="alert">{{ errors.confirm_password }}</small>{% endif %}
+        </div>
+        <button type="submit" class="btn btn--primary auth-submit">Create Admin Account</button>
+      </form>
+      <p class="auth-footnote"><a href="{{ url_for('login') }}" class="auth-back-link">Already set up? Sign in</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>{% endblock %}

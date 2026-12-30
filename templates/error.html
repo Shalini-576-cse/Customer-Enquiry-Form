@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }} &mdash; {{ site_title }}{% endblock %}
+
+{% block content %}
+<section class="error-section" aria-labelledby="error-heading">
+  <div class="card error-card">
+    <p class="eyebrow">Error {{ code }}</p>
+    <h1 id="error-heading" class="page-title">{{ title }}</h1>
+    <p class="page-subtitle">{{ message }}</p>
+    <div class="error-actions">
+      <a class="btn btn--primary" href="{{ url_for('enquiry_form') }}">Go to Enquiry Form</a>
+      <a class="btn btn--secondary" href="{{ url_for('dashboard') }}">Open Owner Dashboard</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

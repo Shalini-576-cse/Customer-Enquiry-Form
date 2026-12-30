@@ -1,0 +1,190 @@
+/* ==========================================================================
+   Owner Authentication & Password Change Pages
+   ========================================================================== */
+
+.auth-section {
+  max-inline-size: 62rem;
+  margin-inline: auto;
+  padding-block: clamp(1rem, 4vw, 2.5rem);
+}
+
+.auth-section--narrow {
+  max-inline-size: 32rem;
+}
+
+.auth-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  overflow: hidden;
+}
+
+.auth-visual {
+  position: relative;
+  background-color: var(--color-canvas-warm);
+  min-block-size: 22rem;
+}
+
+.auth-visual picture,
+.auth-visual img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.auth-panel {
+  padding: clamp(2rem, 5vw, 3.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.auth-panel--solo {
+  padding: clamp(1.75rem, 4.5vw, 2.75rem);
+}
+
+.auth-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--color-ink);
+}
+
+.auth-subtitle {
+  margin: 0.6rem 0 1.65rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink-secondary);
+}
+
+.auth-banner {
+  margin-block-end: 1.35rem;
+}
+
+.auth-register-link {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  color: var(--color-ink-secondary);
+  font-size: 0.875rem;
+}
+
+.auth-register-link a {
+  color: var(--color-ink);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.field-error {
+  display: block;
+  margin-top: 0.35rem;
+  color: #9e3428;
+  font-size: 0.8rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.auth-form .field {
+  margin-block-end: 1.25rem;
+}
+
+.auth-form .field label {
+  display: inline-block;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  margin-block-end: 0.35rem;
+}
+
+.auth-form .hint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-ink-secondary);
+  margin-block-end: 0.4rem;
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap input {
+  padding-inline-end: 4.75rem;
+}
+
+.password-toggle {
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  min-block-size: 38px;
+  min-inline-size: 3.75rem;
+  padding-inline: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: var(--color-ink);
+  background-color: var(--color-surface-subtle);
+}
+
+.auth-submit {
+  inline-size: 100%;
+  margin-block-start: 0.5rem;
+}
+
+.auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-block-start: 0.75rem;
+}
+
+.auth-footnote {
+  margin: 1.5rem 0 0;
+  padding-block-start: 1.15rem;
+  border-block-start: 1px solid var(--color-surface-muted);
+  font-size: 0.875rem;
+}
+
+.auth-back-link {
+  color: var(--color-ink-secondary);
+  text-decoration: none;
+}
+
+.auth-back-link:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+@media (max-width: 780px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-visual {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-actions {
+    flex-direction: column-reverse;
+  }
+
+  .auth-actions .btn {
+    inline-size: 100%;
+  }
+}

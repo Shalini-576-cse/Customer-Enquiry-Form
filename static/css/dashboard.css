@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Owner Dashboard Styles
+   Clean controls, container-query responsive table, and native modal dialog
+   ========================================================================== */
+
+.dashboard-section {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.dashboard-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-block-end: 0.25rem;
+}
+
+.dashboard-notice,
+.dashboard-db-error {
+  margin-block-end: 0;
+}
+
+/* Search & Filter Bar */
+.dashboard-controls-card {
+  padding: 1.25rem 1.5rem;
+}
+
+.filter-form {
+  display: grid;
+  grid-template-columns: minmax(14rem, 1fr) minmax(11.5rem, 15rem) auto;
+  align-items: end;
+  gap: 1rem;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.filter-field label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--color-ink-secondary);
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.filter-actions [hidden] {
+  display: none;
+}
+
+/* Responsive Data Table */
+.table-card {
+  overflow: hidden;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.table-wrapper[hidden] {
+  display: none;
+}
+
+.enquiries-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+  --label-2: "Phone";
+  --label-3: "Email";
+  --label-4: "Service";
+  --label-5: "Message";
+  --label-6: "Submitted";
+  --label-7: "Status";
+  --label-8: "Action";
+}
+
+.enquiries-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background-color: var(--color-surface-subtle);
+}
+
+.enquiries-table th,
+.enquiries-table td {
+  padding: 1rem 1.05rem;
+  text-align: start;
+  vertical-align: top;
+  border-block-end: 1px solid var(--color-surface-muted);
+}
+
+.enquiries-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-ink-secondary);
+  border-block-end: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.enquiries-table tbody tr:last-child th,
+.enquiries-table tbody tr:last-child td {
+  border-block-end: 0;
+}
+
+.enquiries-table tbody tr:hover {
+  background-color: #fcfbf9;
+}
+
+.enquiries-table tbody th.cell-name {
+  font-weight: 600;
+  color: var(--color-ink);
+  min-inline-size: 9.5rem;
+  max-inline-size: 13rem;
+  overflow-wrap: anywhere;
+  position: sticky;
+  inset-inline-start: 0;
+  background-color: var(--color-surface);
+  z-index: 1;
+}
+
+.enquiries-table tbody tr:hover th.cell-name {
+  background-color: #fcfbf9;
+}
+
+.cell-phone {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-email {
+  min-inline-size: 11rem;
+  max-inline-size: 15rem;
+  overflow-wrap: anywhere;
+}
+
+.cell-service {
+  min-inline-size: 10.5rem;
+  color: var(--color-ink);
+}
+
+.cell-message {
+  min-inline-size: 14rem;
+  max-inline-size: 24rem;
+}
+
+.message-text {
+  margin: 0;
+  color: var(--color-ink-secondary);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cell-date {
+  white-space: nowrap;
+  color: var(--color-ink-secondary);
+  font-size: 0.84375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-status {
+  white-space: nowrap;
+}
+
+.status-form {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.status-select {
+  inline-size: auto;
+  min-inline-size: 7.75rem;
+  min-block-size: 38px;
+  padding-block: 0.35rem;
+  padding-inline: 0.7rem 2rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 52%,
+    calc(100% - 9px) 52%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+.status-select--new {
+  color: var(--status-new-fg);
+  background-color: var(--status-new-bg);
+  border-color: var(--status-new-border);
+}
+
+.status-select--contacted {
+  color: var(--status-contacted-fg);
+  background-color: var(--status-contacted-bg);
+  border-color: var(--status-contacted-border);
+}
+
+.status-select--closed {
+  color: var(--status-closed-fg);
+  background-color: var(--status-closed-bg);
+  border-color: var(--status-closed-border);
+}
+
+.status-select.is-saving {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Hide redundant Save button once JavaScript auto-saves status updates */
+.js-enhanced .status-save-btn {
+  display: none;
+}
+
+.cell-action {
+  white-space: nowrap;
+}
+
+/* Empty State */
+.empty-state {
+  padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+  text-align: center;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.empty-state-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.empty-state-text {
+  margin: 0.5rem auto 0;
+  max-inline-size: 30rem;
+  font-size: 0.9375rem;
+  color: var(--color-ink-secondary);
+}
+
+/* Container Query Stacked Card Layout for Narrow Screens */
+@container (width < 880px) {
+  .enquiries-table,
+  .enquiries-table thead,
+  .enquiries-table tbody,
+  .enquiries-table tr,
+  .enquiries-table th,
+  .enquiries-table td {
+    display: block;
+  }
+
+  .enquiries-table thead {
+    display: none;
+  }
+
+  .enquiries-table tbody {
+    padding: 0.75rem;
+    display: grid;
+    gap: 1rem;
+    background-color: var(--color-canvas);
+  }
+
+  .enquiries-table tbody tr {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .enquiries-table tbody th.cell-name {
+    position: sticky;
+    inset-block-start: 0;
+    inset-inline-start: auto;
+    z-index: 2;
+    max-inline-size: none;
+    padding: 0.9rem 1rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 600;
+    background-color: var(--color-surface-subtle);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .enquiries-table tbody tr:hover th.cell-name {
+    background-color: var(--color-surface-subtle);
+  }
+
+  .enquiries-table td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem 1rem;
+    border-block-end: 1px solid var(--color-surface-muted);
+    max-inline-size: none;
+    min-inline-size: 0;
+    white-space: normal;
+  }
+
+  .enquiries-table td::before {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-secondary);
+  }
+
+  .enquiries-table td:nth-child(2)::before { content: var(--label-2); }
+  .enquiries-table td:nth-child(3)::before { content: var(--label-3); }
+  .enquiries-table td:nth-child(4)::before { content: var(--label-4); }
+  .enquiries-table td:nth-child(5)::before { content: var(--label-5); align-self: start; padding-block-start: 0.15rem; }
+  .enquiries-table td:nth-child(6)::before { content: var(--label-6); }
+  .enquiries-table td:nth-child(7)::before { content: var(--label-7); }
+  .enquiries-table td:nth-child(8)::before { content: var(--label-8); }
+
+  .enquiries-table td.cell-action {
+    border-block-end: 0;
+  }
+
+  .status-form {
+    flex-wrap: wrap;
+  }
+
+  .status-select {
+    min-block-size: 42px;
+    font-size: 0.875rem;
+  }
+}
+
+/* Native Modal Confirmation Dialog */
+dialog {
+  inline-size: min(28rem, calc(100dvw - 2rem));
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-dialog);
+}
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(31, 29, 26, 0.48);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.dialog-content {
+  padding: 1.75rem;
+}
+
+.dialog-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.dialog-description {
+  margin: 0.75rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--color-ink-secondary);
+}
+
+.dialog-description strong {
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  margin-block-start: 1.75rem;
+}
+
+/* Non-JS Delete Confirmation Page */
+.confirm-section {
+  max-inline-size: 34rem;
+  margin-inline: auto;
+}
+
+.confirm-card {
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.confirm-text {
+  margin: 1rem 0 0;
+  color: var(--color-ink-secondary);
+  line-height: 1.55;
+}
+
+.confirm-text strong {
+  color: var(--color-ink);
+}
+
+.confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-block-start: 1.75rem;
+}
+
+/* Filter Form Responsive Breakpoints */
+@media (max-width: 760px) {
+  .dashboard-controls-card {
+    padding: 1.1rem;
+  }
+
+  .filter-form {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-actions {
+    justify-content: stretch;
+  }
+
+  .filter-actions .btn {
+    flex: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .dialog-actions {
+    flex-direction: column-reverse;
+  }
+
+  .dialog-actions .btn {
+    inline-size: 100%;
+  }
+}

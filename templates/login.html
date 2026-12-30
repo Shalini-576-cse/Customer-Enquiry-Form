@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Owner Login &mdash; {{ site_title }}{% endblock %}
+
+{% block styles %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-section" aria-labelledby="login-heading">
+  <div class="auth-shell card">
+    <div class="auth-visual" aria-hidden="true">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="{{ url_for('static', filename='images/space-dining-1000.webp') }}"
+        >
+        <img
+          src="{{ url_for('static', filename='images/space-dining-1000.jpg') }}"
+          alt=""
+          width="1000"
+          height="750"
+          decoding="async"
+        >
+      </picture>
+    </div>
+
+    <div class="auth-panel">
+      <p class="eyebrow">Private Access</p>
+      <h1 id="login-heading" class="auth-title">Owner Sign In</h1>
+      <p class="auth-subtitle">Sign in to review and manage customer enquiries.</p>
+
+      {% if error %}
+        <div class="banner banner--error auth-banner" role="alert">
+          <svg class="banner-icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 6.25V10.5M10 13.5H10.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span>{{ error }}</span>
+        </div>
+      {% endif %}
+
+      <form method="POST" action="{{ url_for('login') }}" class="auth-form" aria-labelledby="login-heading">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% if next_url %}
+          <input type="hidden" name="next" value="{{ next_url }}">
+        {% endif %}
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ username }}"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="254"
+            enterkeyhint="next"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-input-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              maxlength="128"
+              enterkeyhint="done"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              data-toggle-password="password"
+              aria-pressed="false"
+              aria-label="Show password"
+            >Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn--primary auth-submit">Sign In</button>
+      </form>
+
+      {% if not admin_setup_completed %}
+        <p class="auth-register-link">
+          First time here? <a href="{{ url_for('register') }}">Create Admin Account</a>
+        </p>
+      {% endif %}
+
+      <p class="auth-footnote">
+        <a href="{{ url_for('enquiry_form') }}" class="auth-back-link">&larr; Return to Enquiry Form</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+{% endblock %}

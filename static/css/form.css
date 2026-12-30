@@ -1,0 +1,328 @@
+/* ==========================================================================
+   Luxury Customer Enquiry Page: Hero, Selected Spaces & Consultation Form
+   ========================================================================== */
+
+/* Full-Bleed Architectural Hero */
+.hero {
+  position: relative;
+  min-block-size: clamp(28rem, 68vh, 42rem);
+  display: grid;
+  align-items: end;
+  overflow: hidden;
+  background-color: #2b2722;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media picture,
+.hero-media img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(24, 21, 18, 0.72) 0%,
+    rgba(24, 21, 18, 0.34) 48%,
+    rgba(24, 21, 18, 0.1) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  inline-size: 100%;
+  max-inline-size: var(--container-wide);
+  margin-inline: auto;
+  padding-block: clamp(2.5rem, 6vw, 4.75rem);
+  padding-inline: clamp(1rem, 4vw, 2.75rem);
+  color: #faf7f2;
+}
+
+.hero-eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #eae2d5;
+}
+
+.hero-title {
+  margin: 0;
+  max-inline-size: 18ch;
+  font-family: var(--font-serif);
+  font-size: clamp(2.35rem, 5.4vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: #fcfaf6;
+}
+
+.hero-lead {
+  margin: 1rem 0 0;
+  max-inline-size: 38rem;
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+  line-height: 1.55;
+  color: rgba(252, 250, 246, 0.92);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-block-start: 1.75rem;
+}
+
+/* Curated Spaces Gallery */
+.spaces-section {
+  background-color: var(--color-surface);
+  border-block-end: 1px solid var(--color-border);
+  padding-block: clamp(3rem, 6vw, 5.25rem);
+}
+
+.spaces-header {
+  max-inline-size: 40rem;
+  margin-block-end: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.spaces-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.space-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.space-image-frame {
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-canvas-warm);
+}
+
+.space-image-frame picture,
+.space-image-frame img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.space-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-block-start: 0.85rem;
+}
+
+.space-label {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.space-detail {
+  font-size: 0.84375rem;
+  color: var(--color-ink-secondary);
+}
+
+/* Consultation & Enquiry Band */
+.enquiry-band {
+  background-color: var(--color-canvas);
+  padding-block: clamp(3.25rem, 6vw, 5.5rem);
+}
+
+.enquiry-layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.82fr) minmax(0, 1.18fr);
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+.enquiry-intro {
+  position: sticky;
+  inset-block-start: 6.5rem;
+}
+
+.enquiry-copy {
+  margin: 1rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--color-ink-secondary);
+}
+
+.enquiry-details {
+  margin: 2rem 0 0;
+  border-block-start: 1px solid var(--color-border);
+}
+
+.detail-row {
+  padding-block: 1.05rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.detail-row dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-block-end: 0.25rem;
+}
+
+.detail-row dd {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--color-ink-secondary);
+}
+
+.enquiry-feedback {
+  margin-block-end: 1.25rem;
+}
+
+.form-card {
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.form-note {
+  margin: 0 0 1.65rem;
+  font-size: 0.875rem;
+  color: var(--color-ink-secondary);
+  padding-block-end: 0.9rem;
+  border-block-end: 1px solid var(--color-surface-muted);
+}
+
+.required-mark {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+/* Honeypot positioned off-screen and hidden from assistive tech */
+.hp-field {
+  position: absolute;
+  inset-inline-start: -9999px;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-block-end: 1.4rem;
+}
+
+.field label {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--color-ink);
+  margin-block-end: 0.35rem;
+  padding-block: 6px;
+  margin-block-start: -6px;
+}
+
+.hint {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--color-ink-secondary);
+  margin-block-end: 0.45rem;
+}
+
+.error-msg {
+  display: none;
+  margin: 0.4rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--color-error);
+}
+
+.error-prefix {
+  font-weight: 600;
+}
+
+.field :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback, .server-invalid) {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.field :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback, .server-invalid):focus-visible {
+  outline-color: var(--color-error);
+}
+
+.field:has(:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback, .server-invalid)) .error-msg,
+.error-msg[data-visible="true"] {
+  display: block;
+}
+
+.field :is(input, select, textarea):is(:user-valid, .user-valid-fallback):not(.server-invalid) {
+  border-color: #48755c;
+}
+
+.form-actions {
+  margin-block-start: 1.85rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--color-surface-muted);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.form-actions .btn {
+  min-inline-size: 13rem;
+}
+
+@media (max-width: 960px) {
+  .spaces-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .enquiry-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .enquiry-intro {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-block-size: 26rem;
+  }
+
+  .spaces-grid,
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions .btn,
+  .form-actions .btn {
+    inline-size: 100%;
+  }
+}
