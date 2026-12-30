@@ -2,8 +2,6 @@
 
 A minimal, refined, responsive enquiry management web application built with **HTML, CSS, JavaScript**, **Python (Flask)**, and **MySQL**.
 
-For the full architecture, feature, security, database, configuration, setup, and operations guide, see [Complete Project Documentation](PROJECT_DOCUMENTATION.md).
-
 ## Key Features
 
 - **Customer Enquiry Page (`/`)**
